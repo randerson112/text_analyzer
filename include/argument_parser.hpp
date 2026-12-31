@@ -2,8 +2,10 @@
 
 #include <filesystem>
 
+namespace fs = std::filesystem;
+
 struct Arguments {
-    std::filesystem::path directory;
+    fs::path directory;
     int n;
 };
 

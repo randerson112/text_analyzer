@@ -6,14 +6,14 @@
 #include <system_error>
 #include <cstddef>
 
-static bool isDirectory(const std::filesystem::path& path) {
+static bool isDirectory(const fs::path& path) {
     std::error_code ec;
-    return std::filesystem::is_directory(path, ec) && !ec;
+    return fs::is_directory(path, ec) && !ec;
 }
 
 Arguments parseArgs(int argc, char* argv[]) {
     // Default arguments
-    std::filesystem::path path = std::filesystem::current_path();
+    fs::path path = fs::current_path();
     int n = 3;
 
     // Parse directory argument
@@ -21,7 +21,7 @@ Arguments parseArgs(int argc, char* argv[]) {
         if (!isDirectory(argv[1])) {
             throw std::runtime_error(std::format("{} is not a valid directory", argv[1]));
         }
-        path = std::filesystem::absolute(argv[1]);
+        path = fs::absolute(argv[1]);
     }
 
     // Parse integer argument

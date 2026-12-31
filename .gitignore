@@ -2,3 +2,6 @@
 .craft/
 build/
 CMakeLists.txt
+
+# Test .txt files
+testing/
